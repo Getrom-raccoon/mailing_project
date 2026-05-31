@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h1 class="display-4">Добро пожаловать в сервис рассылок!</h1>
+        <p class="lead">Управляйте своими email-рассылками легко и эффективно</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-4">{{ total_mailings }}</h2>
+                <p class="card-text">Всего рассылок</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-4">{{ active_mailings }}</h2>
+                <p class="card-text">Активных рассылок</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h2 class="display-4">{{ total_clients }}</h2>
+                <p class="card-text">Всего клиентов</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not user.is_authenticated %}
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <a href="{% url 'users:register' %}" class="btn btn-success btn-lg">Регистрация</a>
+        <a href="{% url 'users:login' %}" class="btn btn-primary btn-lg">Войти</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
