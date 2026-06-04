@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Список сообщений{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Сообщения для рассылок</h1>
+    <a href="{% url 'mail_messages:create' %}" class="btn btn-primary">➕ Создать сообщение</a>
+</div>
+
+{% if messages %}
+<div class="row">
+    {% for message in messages %}
+    <div class="col-md-6 mb-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ message.subject }}</h5>
+                <p class="card-text text-muted">{{ message.body|truncatechars:100 }}</p>
+                <p class="small text-muted">Создано: {{ message.created_at|date:"d.m.Y H:i" }}</p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <div class="btn-group" role="group">
+                    <a href="{% url 'mail_messages:detail' message.pk %}" class="btn btn-sm btn-outline-info">Просмотр</a>
+                    <a href="{% url 'mail_messages:update' message.pk %}" class="btn btn-sm btn-outline-primary">Редактировать</a>
+                    <a href="{% url 'mail_messages:delete' message.pk %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center">
+    <h4>Нет сообщений</h4>
+    <p>Создайте сообщение для рассылок.</p>
+    <a href="{% url 'mail_messages:create' %}" class="btn btn-primary">Создать сообщение</a>
+</div>
+{% endif %}
+{% endblock %}

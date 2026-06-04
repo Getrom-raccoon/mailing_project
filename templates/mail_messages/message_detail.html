@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ message.subject }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3>{{ message.subject }}</h3>
+                <div>
+                    <a href="{% url 'mail_messages:update' message.pk %}" class="btn btn-sm btn-primary">✏️ Редактировать</a>
+                    <a href="{% url 'mail_messages:delete' message.pk %}" class="btn btn-sm btn-danger">🗑️ Удалить</a>
+                    <a href="{% url 'mail_messages:list' %}" class="btn btn-sm btn-secondary">← Назад</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <h5>Тема письма:</h5>
+                    <p>{{ message.subject }}</p>
+                </div>
+                <div class="mb-4">
+                    <h5>Текст письма:</h5>
+                    <div class="border p-3 bg-light rounded">
+                        {{ message.body|linebreaks }}
+                    </div>
+                </div>
+                <div class="text-muted small">
+                    <p>Создано: {{ message.created_at|date:"d.m.Y H:i:s" }}</p>
+                    <p>Автор: {{ message.owner.email|default:"Не указан" }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

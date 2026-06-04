@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Рассылка #{{ mailing.id }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h3>Рассылка #{{ mailing.id }}</h3>
+                <div>
+                    <a href="{% url 'mailings:send' mailing.pk %}" class="btn btn-success">📧 Отправить сейчас</a>
+                    <a href="{% url 'mailings:update' mailing.pk %}" class="btn btn-primary">✏️ Редактировать</a>
+                    <a href="{% url 'mailings:delete' mailing.pk %}" class="btn btn-danger">🗑️ Удалить</a>
+                    <a href="{% url 'mailings:list' %}" class="btn btn-secondary">← Назад</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table">
+                            <tr>
+                                <th style="width: 150px;">Статус:</th>
+                                <td>
+                                    {% if mailing.status == 'created' %}
+                                        <span class="badge bg-secondary">Создана</span>
+                                    {% elif mailing.status == 'started' %}
+                                        <span class="badge bg-success">Запущена</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Завершена</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Активна:</th>
+                                <td>{% if mailing.is_active %}✓ Да{% else %}✗ Нет{% endif %}</td>
+                            </tr>
+                            <tr>
+                                <th>Дата начала:</th>
+                                <td>{{ mailing.start_time|date:"d.m.Y H:i:s" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Дата окончания:</th>
+                                <td>{{ mailing.end_time|date:"d.m.Y H:i:s" }}</td>
+                            </tr>
+                            <tr>
+                                <th>Сообщение:</th>
+                                <td><strong>{{ mailing.message.subject }}</strong></td>
+                            </tr>
+                            <tr>
+                                <th>Количество получателей:</th>
+                                <td>{{ mailing.recipients.count }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-light">
+                            <div class="card-header bg-secondary text-white">
+                                <h5 class="mb-0">Статистика отправки</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h3 class="text-primary">{{ total_attempts|default:0 }}</h3>
+                                        <small>Всего попыток</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h3 class="text-success">{{ success_attempts|default:0 }}</h3>
+                                        <small>Успешно</small>
+                                    </div>
+                                    <div class="col-4">
+                                        <h3 class="text-danger">{{ failed_attempts|default:0 }}</h3>
+                                        <small>Ошибок</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h5>Текст письма:</h5>
+                    <div class="border p-3 bg-light rounded">
+                        <strong>Тема:</strong> {{ mailing.message.subject }}<br>
+                        <strong>Текст:</strong><br>
+                        {{ mailing.message.body|linebreaks }}
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <h5>Получатели:</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>ФИО</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for recipient in mailing.recipients.all %}
+                                <tr>
+                                    <td>{{ recipient.email }}</td>
+                                    <td>{{ recipient.full_name }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="2" class="text-center">Нет получателей</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
